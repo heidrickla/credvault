@@ -8,8 +8,8 @@ on:
 permissions:
   contents: read
 
-# The forge holds main and GitHub mirrors it. The secret scan runs on both; the build needs Windows
-# (net10.0-windows, WPF) and the forge has no Windows runner, so it runs on GitHub only.
+# The forge holds main and GitHub mirrors it.
+# Both servers have Windows runners for the WPF build.
 jobs:
   secrets-scan:
     name: Secret scan (gitleaks)
@@ -35,9 +35,7 @@ jobs:
 
   build-test:
     name: Build and test
-    if: github.server_url == 'https://github.com'
-    # The forge has no Windows runner; a label it lacks waits there even when skipped.
-    runs-on: ${{ github.server_url == 'https://github.com' && 'windows-latest' || 'ubuntu-latest' }}
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
