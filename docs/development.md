@@ -30,7 +30,7 @@ Changes go under the Unreleased heading of `CHANGELOG.md`. The version lives in 
 | Job | Where | Runs |
 |---|---|---|
 | Secret scan (gitleaks) | forge and GitHub | gitleaks over the whole history |
-| Build and test | GitHub, `windows-latest` | restore, Release build, `dotnet test` |
+| Build and test | forge and GitHub, `windows-latest` | restore, Release build, `dotnet test` (fails if zero tests run) |
 
 A local gitleaks hook (`.pre-commit-config.yaml`) blocks a hardcoded secret at commit time: `pip install pre-commit && pre-commit install`, once.
 
